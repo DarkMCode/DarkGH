@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio – DARK G.H.</title>
+  <meta name="description" content="Compositions, musique dynamique pour Tabletop Simulator, effets sonores et albums de Dark G.H.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DARK G.H.">
+  <meta property="og:title" content="Portfolio – DARK G.H.">
+  <meta property="og:description" content="Compositions, musique dynamique pour Tabletop Simulator, effets sonores et albums de Dark G.H.">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/ico/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/ico/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js" defer></script>
+  <script type="module" src="/js/sound-effects.js"></script>
+  <script src="/js/albums.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://www.darkmcode.com" class="studio-link" target="_blank" rel="noopener" aria-label="DARKMCODE, studio de développement">
+      <img src="/assets/logos/DarkMCode/darkmcode-bleu.webp" alt="" width="184" height="120">
+    </a>
+    <a href="/" class="branding" aria-label="Dark G.H., compositeur – accueil">
+      <img class="branding-icon" src="/assets/logos/DarkGH/dark-gh-icone.webp" alt="" width="181" height="192">
+      <img src="/assets/logos/DarkGH/dark-gh.webp" alt="" width="681" height="145">
+      <span>– Compositeur</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">&#9776;</button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <ul>
+          <li><a href="/">Accueil</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/tarifs/">Tarifs</a></li>
+          <li><a href="/portfolio/" aria-current="page">Portfolio</a></li>
+          <li><a href="/videos/">Vidéos</a></li>
+          <li><a href="/biographie/">Biographie</a></li>
+          <li><a href="/fanlinks/">Fanlinks</a></li>
+          <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="page-title">Portfolio</h1>
+
+      <section aria-labelledby="compositions">
+        <h2 class="subtitle" id="compositions">Compositions</h2>
+        <div class="grid-2">
+          <div>
+            <h3 class="name">BGM – Ambiance d’exploration</h3>
+            <iframe class="video" src="https://www.youtube-nocookie.com/embed/BejgJjMCSbs" title="BGM – Ambiance d’exploration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div>
+            <h3 class="name">Opening Theme – Stream</h3>
+            <iframe class="video" src="https://www.youtube-nocookie.com/embed/ZqzcMgY8D7g" title="Opening Theme – Stream" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div>
+            <h3 class="name">Musique dynamique</h3>
+            <p class="note media-caption">Intégration dans Tabletop Simulator</p>
+            <video class="video" controls preload="metadata" data-volume="0.5">
+              <source src="/assets/videos/Dynamic music.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div>
+            <h3 class="name">Effets sonores</h3>
+            <div class="fader-wrap fader-row media-caption">
+              <label for="sfx-fader">Volume&nbsp;:<span id="sfx-fader-value" class="fader-value">30</span></label>
+              <input type="range" id="sfx-fader" class="fader" min="0" max="1" step="0.01" value="0.3">
+            </div>
+            <div class="sfx-table-wrap">
+              <table id="sfx-table" class="sfx-table"></table>
+            </div>
+            <audio id="sfx-player"></audio>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="albums">
+        <h2 class="subtitle" id="albums">Albums</h2>
+        <div class="albums">
+          <div class="album" data-album="relax"></div>
+          <div class="album" data-album="paths"></div>
+          <div class="album" data-album="notdeadyet"></div>
+          <div class="album" data-album="dust"></div>
+          <div class="album" data-album="killorbekilled"></div>
+          <div class="album" data-album="peacefuldreams"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy;&nbsp;2026 DARK G.H. Tous droits réservés.</p>
+      <p><a href="/contact/">Contact</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+    </div>
+  </footer>
+</body>
+</html>

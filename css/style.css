@@ -1,0 +1,450 @@
+/* ==========================================================================
+   DARK G.H. — feuille de style
+   1. Polices        5. En-tête & navigation    9. Lecteurs (démo, effets, vidéos)
+   2. Variables      6. Pied de page           10. Albums & fanlinks
+   3. Base           7. Composants             11. Responsive
+   4. Mise en page   8. Pages
+   ========================================================================== */
+
+/* 1. Polices -------------------------------------------------------------- */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/assets/fonts/cormorant-garamond.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "HQ";
+  src: url("/assets/fonts/heroquest.woff") format("woff");
+  font-display: swap;
+}
+
+/* 2. Variables ------------------------------------------------------------ */
+:root {
+  --bg:        #0f0f0f;
+  --surface:   #161616;
+  --header-bg: #1a1a1a;
+  --footer-bg: #121212;
+  --border:    #2c2c2c;
+
+  --text:      #d4cfc9;
+  --muted:     #8a8580;   /* notes, textes secondaires */
+  --nav:       #9a8e8b;
+  --accent:    #b8363c;   /* rouge des titres (lisible sur fond sombre) */
+  --subtitle:  #a07073;
+  --accent-bg: #3b1c1e;   /* fond des boutons */
+  --hq:        #e57373;   /* nom du jeu, police HeroQuest */
+  --shiny:     #c6ff4a;   /* noms d'œuvres, valeurs */
+  --play:      #1f8a4c;
+  --hover:     #26c6da;
+  --glow:      #26c6da14;
+
+  --serif: "Cormorant Garamond", Garamond, Georgia, serif;
+  --sans:  "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  --max: 1000px;
+  --text-max: 760px;
+  --fader-width: 275px;
+  --radius: 8px;
+}
+
+/* 3. Base ----------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--text); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--hover); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.15; }
+
+.page-title {
+  margin: 2rem 0 1.5rem;
+  color: var(--accent);
+  font-size: clamp(2.3rem, 6vw, 3.6rem);
+  text-align: center;
+  text-shadow: 0 0 10px var(--glow);
+}
+
+.subtitle {
+  margin: 2.5rem 0 1.25rem;
+  color: var(--subtitle);
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  text-align: center;
+}
+
+.name { margin: 0 0 .5rem; color: var(--shiny); font-size: 1.6rem; }
+
+.note { color: var(--muted); font-style: italic; }
+
+.hq { font-family: "HQ", var(--serif); color: var(--hq); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* 4. Mise en page --------------------------------------------------------- */
+main { flex: 1; padding-bottom: 3rem; }
+
+.container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+
+.text {
+  max-width: var(--text-max);
+  margin-inline: auto;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  text-align: center;
+}
+.text p { margin: 0 0 1.25rem; }
+.text-left { text-align: left; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+}
+.grid-2 > * { text-align: center; min-width: 0; }
+.grid-2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }   /* élément seul sur sa ligne : centré */
+
+.narrow { max-width: 720px; }
+.narrow-card { max-width: 520px; margin-inline: auto; }
+
+/* 5. En-tête & navigation ------------------------------------------------- */
+.site-header {
+  position: relative;
+  background: var(--header-bg);
+  border-bottom: 1px solid #ffffff0d;
+  padding: 1rem 1rem .75rem;
+}
+
+.studio-link { position: absolute; top: .6rem; left: .75rem; }
+.studio-link img { height: 72px; width: auto; display: block; }
+
+.branding {
+  display: flex; justify-content: center; align-items: center; gap: .75rem;
+  flex-wrap: wrap;
+}
+.branding img { height: 72px; width: auto; }
+.branding .branding-icon { height: 128px; }   /* emblème Dark G.H. devant le titre */
+.branding span {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--glow);
+}
+
+.nav ul {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.75rem;
+  list-style: none; margin: .75rem 0 0; padding: 0;
+}
+.nav a { color: var(--nav); font-weight: 500; }
+.nav a:hover { color: var(--hover); }
+.nav a[aria-current="page"] { color: var(--text); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+
+.nav-toggle {
+  display: none;
+  position: absolute; top: .9rem; right: .9rem;
+  background: none; border: 1px solid var(--border); border-radius: var(--radius);
+  color: var(--text); font-size: 1.4rem; line-height: 1; padding: .4rem .6rem; cursor: pointer;
+}
+
+/* 6. Pied de page --------------------------------------------------------- */
+.site-footer {
+  background: var(--footer-bg);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.site-footer .container {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem;
+  padding-block: 1.1rem;
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--hover); }
+
+/* 7. Composants ----------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-width: 150px;
+  padding: .55rem 1.1rem;
+  border: 1px solid var(--accent-bg); border-radius: 6px;
+  background: var(--accent-bg); color: var(--text);
+  font: 500 1rem var(--sans);
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+.btn:hover { filter: brightness(1.3); color: var(--text); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn.is-disabled { opacity: .25; cursor: default; pointer-events: none; }
+.btn-outline { background: transparent; border-color: var(--accent); }
+.btn-logo { min-width: 0; padding: .3rem .6rem; background: transparent; border-color: var(--border); }
+.btn-logo img { height: 60px; width: auto; display: block; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+
+.intro-box {
+  display: inline-block;
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--accent-bg); border-radius: var(--radius);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: left;
+}
+.card h2 { margin: 0 0 .75rem; color: var(--accent); font-size: 1.8rem; }
+.card ul { margin: 0; padding-left: 1.2rem; }
+.card li + li { margin-top: .4rem; }
+.card > :last-child { margin-bottom: 0; }
+
+.cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.cards-wide { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+
+/* Listes « clé : valeur » (contact, mentions) */
+.info-list { display: grid; gap: 1rem; margin: 0; }
+.info-list dt { color: var(--subtitle); font-weight: 700; }
+.info-list dd { margin: 0; }
+
+/* 8. Pages ---------------------------------------------------------------- */
+
+/* Tarifs */
+.price-list { list-style: none; margin: 0; padding: 0; }
+.price-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .55rem 0; border-bottom: 1px dashed var(--border);
+}
+.price-list li:last-child { border-bottom: 0; }
+.price-list .price { color: var(--shiny); text-align: right; }
+
+/* Biographie */
+.bio-photo { display: block; margin: 0 auto 2rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.bio h2 { margin: 2.25rem 0 .75rem; }
+.bio ul { display: inline-block; text-align: left; margin: 0 auto 1.25rem; padding-left: 1.2rem; }
+
+/* 9. Lecteurs --------------------------------------------------------------- */
+
+/* Démo d'ambiance évolutive (accueil) */
+.audio-demo { max-width: 460px; margin-inline: auto; text-align: center; font-family: var(--serif); font-size: 1.2rem; }
+.audio-demo h2 { margin: 0 0 1rem; font-size: 1.9rem; }
+
+.playbtn {
+  width: 110px;   /* taille fixe : Play et Stop ont la même largeur */
+  padding: .4rem 1rem;
+  border: 0; border-radius: 6px;
+  background: var(--play); color: #000;
+  font: 700 1.25rem var(--sans);
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+.playbtn:hover { filter: brightness(1.15); }
+.playbtn:active { transform: translateY(1px); }
+.playbtn[aria-busy="true"] { opacity: .7; cursor: progress; }
+.demo-player { position: relative; padding: .5rem 0; }
+.demo-loading {            /* voile « Chargement… » posé sur le lecteur pendant le chargement des musiques */
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius);
+  background: rgb(0 0 0 / .75);
+  color: var(--text);
+  font-family: var(--serif); font-size: 2.2rem; font-weight: 700;
+  letter-spacing: .02em;
+}
+.demo-loading[hidden] { display: none; }
+
+.fader-wrap { margin: 1rem 0 .5rem; }
+.fader-wrap label { display: block; font-family: var(--serif); font-size: 1.5rem; }   /* comme sur le site d'origine */
+.fader-value {
+  margin-left: .4rem;
+  color: var(--shiny);
+  font-family: var(--serif); font-size: 2.4rem; font-weight: 700;
+  line-height: 1;
+}
+
+.fader {
+  -webkit-appearance: none; appearance: none;
+  display: block;
+  width: min(var(--fader-width), 100%);
+  margin: 1.5rem auto 1.5rem;   /* le curseur dépasse de 8 px au-dessus du rail : on laisse de la place */
+  background: transparent;
+  accent-color: var(--accent);
+}
+.fader::-webkit-slider-runnable-track {
+  height: 20px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 10px #000;
+  background: url("/assets/img/fader/rail.png") center / 116% 100% no-repeat;
+}
+.fader::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 25px; height: 36px; margin-top: -8px;
+  border: 1px solid #000; border-radius: 3px;
+  box-shadow: 0 0 2px var(--text);
+  background: url("/assets/img/fader/bouton.png") center / 100% 100% no-repeat;
+}
+
+.audio-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+
+.progress-container {
+  position: relative;
+  width: min(var(--fader-width), 100%);
+  height: 12px;
+  margin: 1rem auto;
+}
+.progress-bar {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  border: 3px solid #000; border-radius: 6px;
+  background: linear-gradient(to right, #2ecc71, #f1c40f, #e74c3c);
+}
+.progress-bar::after {   /* 8 graduations */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(#000, #000) calc(100% * 1 / 8) 0 / 2px 100% no-repeat,
+    linear-gradient(#000, #000) calc(100% * 2 / 8) 0 / 2px 100% no-repeat,
+    linear-gradient(#000, #000) calc(100% * 3 / 8) 0 / 2px 100% no-repeat,
+    linear-gradient(#000, #000) calc(100% * 4 / 8) 0 / 2px 100% no-repeat,
+    linear-gradient(#000, #000) calc(100% * 5 / 8) 0 / 2px 100% no-repeat,
+    linear-gradient(#000, #000) calc(100% * 6 / 8) 0 / 2px 100% no-repeat,
+    linear-gradient(#000, #000) calc(100% * 7 / 8) 0 / 2px 100% no-repeat;
+}
+.progress-cover {
+  position: absolute; top: 2px; right: 2px; height: 100%; width: 87.5%;
+  border-radius: 0 3px 3px 0;
+  background: var(--bg);
+  transition: width .4s ease;
+}
+
+/* Vidéos (YouTube et locales) */
+.video {
+  display: block;
+  width: 100%; max-width: 460px;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  border: 0; border-radius: var(--radius);
+  background: #000;
+}
+
+/* Effets sonores (portfolio) */
+.sfx-table-wrap {            /* même format que la vidéo voisine (16/9, 460 px max) pour qu'ils s'alignent */
+  width: 100%; max-width: 460px; aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow-y: auto;
+  border: 1px solid #444;
+  border-radius: var(--radius);
+}
+
+/* Ligne sous les titres du portfolio : même hauteur à gauche (note) et à droite (volume),
+   pour que la vidéo et le tableau des effets commencent au même niveau. */
+.media-caption {
+  display: flex; align-items: center; justify-content: center; gap: .9rem;
+  height: 3rem;
+  margin: 0 0 .75rem;
+}
+.fader-wrap.fader-row label { display: flex; align-items: baseline; white-space: nowrap; }
+.fader-row .fader-value { display: inline-block; min-width: 2.2ch; text-align: left; }
+.fader-row .fader { width: 190px; margin: 0; transform: translateY(3px); }   /* centré sur le texte « Volume : 30 » */
+.sfx-table { width: 100%; border-collapse: collapse; font-family: var(--serif); font-size: 1.15rem; }
+.sfx-table td {
+  position: relative;
+  width: 50%; height: 50px; padding: 5px;
+  border: 1px solid #555;
+  background: #222; color: #eee;
+  cursor: pointer;
+}
+.sfx-table td:hover { background: #333; }
+.sfx-table td::before {     /* forme d'onde, révélée pendant la lecture */
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--waveform) center / 100% 100% no-repeat;
+  clip-path: inset(0 var(--wave-clip, 0%) 0 0);
+}
+.sfx-table span { position: relative; z-index: 1; }
+
+/* 10. Albums & fanlinks ---------------------------------------------------- */
+.albums { display: grid; gap: 2.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.album { text-align: center; }
+.album-covers {
+  display: flex; justify-content: center;
+  margin: 0 auto; padding: 0; border: 0; background: none;
+  cursor: pointer;
+}
+.album-covers img { width: 50%; max-width: 200px; height: auto; display: block; }
+.album-covers:hover img { filter: brightness(1.12); }
+.album .note { margin: .4rem 0 0; font-size: .95rem; }
+
+.platform-menu {
+  position: fixed; z-index: 1000;
+  display: flex; flex-direction: column; gap: .5rem;
+  padding: .9rem;
+  border: 1px solid #333; border-radius: var(--radius);
+  background: #111;
+}
+.platform-menu[hidden] { display: none; }
+.platform-menu img { height: 22px; width: auto; display: block; transition: transform .2s; }
+.platform-menu a:hover img { transform: scale(1.12); }
+
+.fanlinks { list-style: none; margin: 0 auto; padding: 0; width: min(300px, 100%); }
+.fanlinks li + li { margin-top: .6rem; }
+.fanlinks a {
+  display: flex; justify-content: center; align-items: center;
+  height: 64px;
+  border: 1px solid #555; border-radius: var(--radius);
+  background: #222;
+  transition: background-color .2s;
+}
+.fanlinks a:hover { background: #333; }
+.fanlinks img { max-height: 34px; width: auto; }
+
+/* Page Contact : bloc centré verticalement et contenu agrandi -------------- */
+.center-page { display: flex; flex-direction: column; justify-content: center; }
+.contact-card { padding: 2rem 2.25rem; max-width: 600px; }
+.contact-card .info-list { gap: 1.5rem; }
+.contact-card dt { font-size: 1rem; }
+.contact-card dd { font-size: 1.35rem; }
+.btn-lg { padding: .9rem 2rem; font-size: 1.15rem; }
+
+/* 11. Responsive ----------------------------------------------------------- */
+@media (max-width: 900px) {
+  .grid-2, .albums { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .studio-link img { height: 48px; }
+  .branding { margin-top: 3.4rem; }
+  .branding img { height: 48px; }
+  .branding .branding-icon { height: 84px; }
+
+  .nav-toggle { display: block; }
+  .nav { display: none; }
+  .nav.is-open { display: block; }
+  .nav ul { flex-direction: column; align-items: center; gap: 0; }
+  .nav a { display: block; padding: .55rem 0; }
+
+  .site-footer .container { flex-direction: column; text-align: center; }
+  .price-list li { flex-direction: column; gap: .1rem; }
+  .price-list .price { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
